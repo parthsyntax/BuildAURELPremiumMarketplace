@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Manrope', sans-serif;
+  --color-ink: #17191c;
+  --color-muted: #5f6670;
+  --color-line: #e8eaed;
+  --color-soft: #f7f8fa;
+  --color-brand: #554be8;
+  --color-lavender: #efedff;
+  --color-night: #241c38;
+  --color-success: #12734f;
+  --animate-enter: enter .45s cubic-bezier(.2,.75,.25,1) both;
+  --animate-reveal: reveal .85s cubic-bezier(.2,.75,.25,1) both;
+  --animate-pop: pop .25s ease-out;
+  @keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes reveal { from { clip-path: inset(0 0 8% 0 round 22px); opacity: .55; } to { clip-path: inset(0 0 0 0 round 22px); opacity: 1; } }
+  @keyframes pop { 50% { transform: scale(1.15); } }
+}
+
+@layer base {
+  body { margin: 0; color: var(--color-ink); background: white; }
+  h1, h2, h3, h4 { font-family: var(--font-display); }
+  button:not(:disabled), select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+  html { scroll-padding-top: 100px; }
+  dialog::backdrop { background: #20173383; backdrop-filter: blur(3px); }
+  summary::marker { color: var(--color-brand); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  }
+}
