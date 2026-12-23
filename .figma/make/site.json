@@ -1,0 +1,10 @@
+{
+  "description": "No specific app functionality is described; the request focuses on setting up and verifying a repository’s existing app for deployment.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
